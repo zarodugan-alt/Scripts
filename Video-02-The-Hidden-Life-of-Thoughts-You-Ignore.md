@@ -6,6 +6,7 @@
 **Target finished runtime:** approximately **12:30**, or **12:40** with the optional end-screen CTA. This sits inside the 12–14 minute window of the original draft, with Appendix C covering both a faster and a slower read.  
 **Audience:** General teen/adult audience. Anyone who has been kept awake by a thought at two in the morning.  
 **Tone:** Warm, curious, quietly funny. Never clinical. Never scolding.  
+**Voiceover:** `audio/Video-02-voiceover.mp3` — male narrator, single voice, **10:47**, narration and dialogue together; details and the part-by-part map in `audio/README.md`.  
 **Characters:** **Sam**, an ordinary stick figure in a small bedroom. **The Signal** (battery symbol), **the Spark** (lightbulb), and **the Echo** (looping arrow) — knee-height stick figures, drawn with one extra stroke each so they read instantly on a phone screen. A waiting-room receptionist appears once and says only a number.
 
 ---
@@ -48,6 +49,8 @@ Do not add the silent allowance after every paragraph. Each row is the total ext
 | **Total** | **12:28** | **1,673** | **79 sec** |
 
 **Timing qualification:** Word counts treat contractions as one word and hyphenated compounds as one word, so they approximate spoken duration rather than measure it. The final authority is a timed read or a generated voiceover. At 140 effective words per minute the same words plus these holds run about **13:16**; at 165, about **11:27**; at a slow 130, about **14:11**, which is just over the ceiling. Appendix C gives the recovery moves at both ends. Never stretch shots with dead air to force the clock into the range, and never rush the 11:48 p.m. scene or the closing lines to get out of it.
+
+**Measured first pass:** the existing voiceover runs **10:47** at about 152 words per minute across 1,641 spoken words. With the 79 seconds of budgeted visual time that is a finished piece near **12:05**, so the per-scene timings above need no adjustment.
 
 ---
 
