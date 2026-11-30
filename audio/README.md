@@ -1,25 +1,49 @@
 # Audio — Episode 02
 
-## `Video-02-voiceover.mp3`
+Two complete takes of the same spoken script. Both cover all eleven scenes: narration plus the dialogue of Sam, the Signal, the Spark and the Echo, performed by a single narrator. Neither includes the optional end-screen CTA, and neither includes the professional-support line's absence — that line **is** in both, at the end of Scene 09.
 
-| Field | Value |
-|---|---|
-| Content | Full spoken script: narration plus the dialogue of Sam, the Signal, the Spark and the Echo, performed by one narrator |
-| Voice | Male narrator, single voice (`voice-01`), same speaker across all eight parts |
-| Length | **10:47.1** |
-| Format | MP3, mono, 44.1 kHz, 128 kbps CBR, 9.9 MB |
-| Loudness | −18.5 LUFS integrated, −0.8 dBFS sample peak (no clipping; raise the gain to taste in the edit) |
-| Generated | 28 November 2026 |
-| Source | `Video-02-The-Hidden-Life-of-Thoughts-You-Ignore.md` — every NARRATION block, in order |
-| Not included | The optional end-screen CTA. Appendix C says to use it only if the runtime needs the seconds |
+## Take comparison
 
-**What is deliberately in the track:** the plainly delivered professional-support line at the end of Scene 09, and the three quoted character exchanges in Scene 07. The waiting-room receptionist is silent, as in the script.
+| | **B — young, comic** (current primary) | **A — warmer, older** (alternate) |
+|---|---|---|
+| File | `Video-02-voiceover.mp3` | `alternates/Video-02-voiceover-narrator-a.mp3` |
+| Length | **12:27.9** | 10:47.1 |
+| Pace | ~132 words per minute overall; ~151 wpm of actual speech with 94 s of paragraph pauses | ~152 words per minute |
+| Loudness | −18.2 LUFS, peak −2.3 dBFS | −18.5 LUFS, peak −0.8 dBFS |
+| Format | MP3, mono, 44.1 kHz, 128 kbps, 12 MB | MP3, mono, 44.1 kHz, 128 kbps, 9.9 MB |
+| Fits the recording map? | 12:28 of speech + 79 s of holds ≈ **13:47** finished — inside the 12–14 window, at the slower end | 10:47 + 79 s ≈ **12:05** finished |
+| Character | Younger, lighter delivery; the jokes land with a smile rather than a wink. Suits the stick-figure register. | Steadier and more documentary; the reflective passages sit slightly better. |
 
-**What is not in the track:** music, room tone, sound effects, and the silent beats. Those belong to the edit, along with roughly 79 seconds of visual-only time budgeted in the script's recording map. Ten minutes and forty-seven seconds of speech plus those holds gives a finished piece near 12:05.
+Deleting either file is safe; both are self-contained.
 
-## Assembly map
+## Why the two takes differ in length
 
-The voice track was generated in eight parts (single calls are capped at 1,500 characters) and spliced with 450 ms of silence between parts, 20 ms fades at every cut, and a 600 ms tail. Use this table when aligning picture or when re-cutting a single section.
+Same words, same eight-part split, same splice settings. The comic read simply leaves more air around paragraphs — 94 seconds of silence across the track, averaging under a second per paragraph. That air helps the jokes and slightly flattens the forward pull of the longer explanations.
+
+If you want the comic voice at the older take's length, add a modest tempo lift at the edit stage rather than re-recording:
+
+```
+ffmpeg -i Video-02-voiceover.mp3 -filter:a "atempo=1.08" -c:a libmp3lame -b:a 128k -ac 1 out.mp3
+```
+
+That lands near 143 words per minute and 11:33 without changing pitch. Above about 1.12 the delivery starts to sound rushed.
+
+## Assembly map — take B (current file)
+
+Eight parts, spliced with 450 ms of silence, 20 ms fades at every cut and a 600 ms tail. Use this table to align picture or to re-cut one section.
+
+| Part | In | Out | Covers |
+|---|---|---|---|
+| 01 | 00:00.00 | 01:40.47 | Scenes 01–02 |
+| 02 | 01:40.92 | 03:20.75 | Scenes 03–04 |
+| 03 | 03:21.20 | 05:07.22 | End of Scene 04, signals and sparks |
+| 04 | 05:07.67 | 06:39.66 | Echoes, distraction, the red door |
+| 05 | 06:40.11 | 07:57.16 | Scene 07, the midnight conversation |
+| 06 | 07:57.61 | 08:56.84 | Scene 08, the thought beneath the thought |
+| 07 | 08:57.29 | 10:44.27 | Scene 09, notice and name |
+| 08 | 10:44.72 | 12:27.32 | Scene 09 close, Scenes 10–11 |
+
+## Assembly map — take A (alternate)
 
 | Part | In | Out | Covers |
 |---|---|---|---|
@@ -32,20 +56,18 @@ The voice track was generated in eight parts (single calls are capped at 1,500 c
 | 07 | 07:43.25 | 09:14.96 | Scene 09, notice and name |
 | 08 | 09:15.41 | 10:46.50 | Scene 09 close, Scenes 10–11 |
 
-Measured pace is about 152 words per minute across 1,641 words — close to the 150 words per minute the script's recording map assumes, so the per-scene timings there hold with little adjustment.
+## How both were produced
 
-## How this was produced
+1. Narration extracted from the script's NARRATION blocks only, paragraph structure preserved.
+2. Text split at paragraph boundaries into eight parts, each under the 1,500-character call limit, with no cut inside a sentence.
+3. Each part synthesised with one voice, the same voice for every part of that take.
+4. Parts concatenated in Python with 450 ms gaps and 20 ms edge fades to prevent clicks, then loudness-normalised with FFmpeg's `loudnorm` (−17.5 LUFS target, −2.5 dBTP) and encoded to MP3 at 128 kbps mono.
 
-1. Narration was extracted from the script's NARRATION blocks only, paragraph structure preserved.
-2. Text was split at paragraph boundaries into eight parts, each under the 1,500-character limit, with no cut falling inside a sentence.
-3. Each part was synthesised with the same male voice.
-4. Parts were concatenated in Python with 450 ms gaps and 20 ms edge fades to prevent clicks, then loudness-normalised with FFmpeg's `loudnorm` (two-stage, −17.5 LUFS target, −2.5 dBTP) and encoded to MP3.
-
-To regenerate after a script change, re-extract the NARRATION blocks, re-split them at paragraph boundaries, and repeat the same splice settings so the mapping above stays usable.
+To regenerate after a script change, re-extract the NARRATION blocks, re-split at paragraph boundaries, and repeat the same splice settings so the maps above stay usable.
 
 ## Notes before publishing
 
 - AI-generated narration. Follow the platform's synthetic-media disclosure rules if the voice is presented as a person.
-- Check the pronunciations of “2:17”, “11:48”, “Maya” and the phrase “eleven forty-eight”; regenerate any part that misreads them.
-- If a section is re-recorded later, match the same voice or the join will be audible.
-- Keep the source script in the repository description or pinned comment if you plan to quote study findings.
+- Check pronunciations of “2:17”, “11:48”, “Maya” and “rather my point”; regenerate a single part if one misreads, using the map above to keep the join in the same place.
+- If a section is re-recorded later, use the same voice or the join will be audible.
+- Both takes are mono, so they will sit centred; add a touch of room reverb if you want them to sound less dry against hand-drawn backgrounds.
